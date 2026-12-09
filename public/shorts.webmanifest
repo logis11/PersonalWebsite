@@ -1,0 +1,11 @@
+{
+  "name": "Security Shorts",
+  "short_name": "Shorts",
+  "description": "Short cards on cryptography, exploitation, Windows internals and embedded security.",
+  "start_url": "/shorts/",
+  "scope": "/shorts/",
+  "display": "standalone",
+  "background_color": "#0b1f4b",
+  "theme_color": "#0b1f4b",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
