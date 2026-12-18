@@ -18,17 +18,23 @@ import { ACHIEVEMENTS } from '../data/achievements';
         {group.note && <p class="small muted note">{group.note}</p>}
         <ul role="list">
           {group.items.map((item) => (
-            <li>
+            <li class:list={{ 'has-photo': item.photo }}>
               <p class="small id">{item.id}</p>
               <div>
                 <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
                 {item.detail && <p class="detail">{item.detail}</p>}
-                {item.photo && (
-                  <a class="photo" href={item.photo.src}>
-                    <img src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} loading="lazy" />
-                  </a>
-                )}
               </div>
+              {item.photo && (
+                <a class="photo" href={item.photo.src}>
+                  <img
+                    src={item.photo.src}
+                    alt={item.photo.alt}
+                    width={item.photo.width}
+                    height={item.photo.height}
+                    loading="lazy"
+                  />
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -86,11 +92,12 @@ import { ACHIEVEMENTS } from '../data/achievements';
     margin: 0;
     color: var(--muted);
   }
+  li.has-photo {
+    grid-template-columns: 10rem 1fr 11rem;
+  }
   .photo {
     display: block;
-    width: 16rem;
-    max-width: 100%;
-    margin-top: 0.75rem;
+    margin-top: 0.35rem;
   }
   .photo img {
     display: block;
@@ -99,8 +106,14 @@ import { ACHIEVEMENTS } from '../data/achievements';
     border: 1px solid var(--rule);
   }
   @media (max-width: 34rem) {
-    li {
+    li,
+    li.has-photo {
       grid-template-columns: 1fr;
+    }
+    .photo {
+      width: 16rem;
+      max-width: 100%;
+      margin-top: 0.75rem;
     }
     .id {
       margin: 0 0 0.1rem;
