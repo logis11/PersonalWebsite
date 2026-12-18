@@ -1,12 +1,13 @@
 ---
 title: Verdict
-tagline: Autonomous vulnerability finding on Windows, from kernel drivers to user-mode services
-summary: An agent harness that finds real bugs in shipping Windows code. It maps a target's attack surface deterministically, then every candidate has to survive an adversarial panel that only confirms what verifies against the binary. Built against kernel drivers first, now pointed at user-mode services as well. Its findings have gone to MSRC and upstream maintainers.
+tagline: Autonomous vulnerability finding in shipping binaries, from Windows kernel drivers and services to AI agent CLIs
+summary: An agent harness that finds real bugs in shipping code. It maps a target's attack surface deterministically, then every candidate has to survive an adversarial panel that only confirms what verifies against the binary. Built against Windows kernel drivers first, now pointed at user-mode services and AI agent CLIs as well. Its findings have gone to MSRC, Google and upstream maintainers.
 period: Jul 2026 — present
 order: 10
 stack: [Python, Claude Agent SDK, MCP, PE32+, WDM/KMDF]
 facts:
-  - 7 vulnerability reports submitted to Microsoft (MSRC); one, co-reported with a teammate, is published as CVE-2026-112979.
+  - 8 vulnerability reports submitted to Microsoft (MSRC); one, co-reported with a teammate, is published as CVE-2026-112979.
+  - 4 reports on Google Antigravity CLI submitted to the Google AI VRP; one accepted at P2/S2.
   - One upstream bug in virtio-win's viosock driver (issue #1686), confirmed by the maintainers with a fix in development.
 repo: https://github.com/logis11/Verdict
 links:
@@ -18,9 +19,11 @@ links:
 
 ## Results
 
-- **MSRC:** 7 reports. One, co-reported with a teammate, is published as
+- **MSRC:** 8 reports. One, co-reported with a teammate, is published as
   [CVE-2026-112979](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112979): weak authentication in
   the Windows State Repository Service, letting an authorized local attacker tamper with state.
+- **Google AI VRP:** 4 reports on Antigravity CLI, Google's agentic coding tool. One has been accepted at
+  P2/S2.
 - **Upstream:** [virtio-win #1686](https://github.com/virtio-win/kvm-guest-drivers-windows/issues/1686).
   In the `viosock` driver, a `CloseHandle` racing `bind()` leaves the socket in the bound list for good, so a
   non-administrator can strand a port that nobody, administrators included, can bind again until reboot. Labeled
